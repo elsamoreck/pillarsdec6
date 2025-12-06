@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Becoming the Man Who Chooses Himself First</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(227, 28, 37, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(227, 28, 37, 0.06) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: transparent;
+            color: var(--red);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 4px;
+            padding: 10px 0;
+            margin-bottom: 24px;
+            border-top: 1px solid var(--red);
+            border-bottom: 1px solid var(--red);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(42px, 9vw, 90px);
+            line-height: 0.95;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero h1 .highlight {
+            color: var(--red);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 580px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out 0.4s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gray);
+            font-size: 11px;
+            letter-spacing: 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: pulse 2.5s infinite;
+        }
+
+        .scroll-cue span {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 80px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .intro p {
+            font-size: 20px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            float: left;
+            line-height: 0.75;
+            margin-right: 14px;
+            margin-top: 10px;
+            color: var(--red);
+        }
+
+        /* Principle Cards */
+        .principle {
+            padding: 90px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+        }
+
+        .principle-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .principle-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            line-height: 1;
+            color: var(--red);
+            opacity: 0.3;
+            flex-shrink: 0;
+        }
+
+        .principle h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 34px;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            padding-top: 8px;
+        }
+
+        .principle p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .principle strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .principle em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .shift-box {
+            background: var(--off-black);
+            padding: 28px 32px;
+            margin-top: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shift-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--red);
+        }
+
+        .shift-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 14px;
+        }
+
+        .shift-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 16px;
+        }
+
+        .shift-row .from {
+            color: var(--gray);
+            text-decoration: line-through;
+            flex: 1;
+        }
+
+        .shift-row .arrow {
+            color: var(--red);
+            font-size: 20px;
+        }
+
+        .shift-row .to {
+            color: var(--white);
+            font-weight: 600;
+            flex: 1;
+        }
+
+        /* Divider Quote */
+        .divider-quote {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .divider-quote::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .divider-quote p {
+            display: inline-block;
+            background: var(--black);
+            padding: 0 40px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--white);
+            position: relative;
+        }
+
+        .divider-quote p span {
+            color: var(--red);
+        }
+
+        /* Truth Block */
+        .truth-block {
+            background: var(--red);
+            padding: 70px 50px;
+            margin: 0 -24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .truth-block::before,
+        .truth-block::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(0,0,0,0.15);
+        }
+
+        .truth-block::before {
+            top: 30px;
+            left: 30px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .truth-block::after {
+            bottom: 30px;
+            right: 30px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .truth-block p {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(227, 28, 37, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 44px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta-section > .content > p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 3px;
+            padding: 18px 52px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cta-button:hover {
+            background: var(--red-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(227, 28, 37, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: var(--gray);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .principle-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .principle-num {
+                font-size: 48px;
+            }
+            
+            .shift-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .shift-row .arrow {
+                transform: rotate(90deg);
+            }
+            
+            .truth-block {
+                padding: 50px 30px;
+            }
+            
+            .truth-block::before,
+            .truth-block::after {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="badge">SELF-WORTH MASTERY</div>
+        <h1>BECOMING THE MAN<br><span class="highlight">WHO CHOOSES</span><br>HIMSELF FIRST</h1>
+        <p class="hero-subtitle">Stop abandoning yourself for people who wouldn't cross the street for you. It's time to put yourself back at the center of your own life.</p>
+        <div class="scroll-cue">
+            READ
+            <span></span>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Most men have been trained to put everyone else first. Their boss. Their partner. Their friends. Their family. Society told them this was noble—that self-sacrifice was the highest virtue.</p>
+            <p>But here's what nobody mentioned: when you consistently choose everyone else over yourself, you teach the world that you don't matter. And eventually, you start believing it too.</p>
+            <p>Choosing yourself isn't selfish. It's survival. It's the foundation everything else is built on.</p>
+        </section>
+
+        <section class="principle">
+            <div class="principle-header">
+                <div class="principle-num">01</div>
+                <h2>STOP WAITING FOR PERMISSION TO LIVE YOUR LIFE</h2>
+            </div>
+            <p>You're waiting for someone to tell you it's okay. That your dreams are valid. That your desires matter. That you're allowed to want what you want.</p>
+            <p>That permission is never coming. The people around you are too busy dealing with their own lives to give you the green light for yours. <strong>And even if they did—why would you need it?</strong></p>
+            <p>The man who chooses himself first understands that <em>his life is his responsibility</em>. He doesn't poll the audience before making decisions. He doesn't wait until everyone's comfortable with his ambitions. He moves—and trusts himself to handle whatever comes next.</p>
+            <div class="shift-box">
+                <h3>THE MINDSET SHIFT</h3>
+                <div class="shift-row">
+                    <span class="from">"I'll do it when the timing is right"</span>
+                    <span class="arrow">→</span>
+                    <span class="to">"The timing is right because I say it is"</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-header">
+                <div class="principle-num">02</div>
+                <h2>PROTECT YOUR ENERGY LIKE YOUR LIFE DEPENDS ON IT</h2>
+            </div>
+            <p>Every "yes" to something draining is a "no" to something fulfilling. Every hour spent with people who leave you empty is an hour stolen from people who fill you up.</p>
+            <p>You have a finite amount of energy each day. <strong>The question is: who decides how it gets spent?</strong></p>
+            <p>Most men let this happen by default. They react to whoever's loudest, whoever's most demanding, whoever guilt-trips them most effectively. The man who chooses himself first <em>actively manages his energy</em>—he knows what depletes him, what restores him, and he structures his life accordingly.</p>
+            <div class="shift-box">
+                <h3>THE MINDSET SHIFT</h3>
+                <div class="shift-row">
+                    <span class="from">"I don't want to let anyone down"</span>
+                    <span class="arrow">→</span>
+                    <span class="to">"I refuse to let myself down"</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-header">
+                <div class="principle-num">03</div>
+                <h2>SET STANDARDS AND ACTUALLY ENFORCE THEM</h2>
+            </div>
+            <p>Anyone can say they have standards. The test is what happens when someone crosses them.</p>
+            <p>Do you speak up? Do you walk away? Or do you rationalize, make excuses, and convince yourself it wasn't that bad?</p>
+            <p><strong>Standards without enforcement are just wishes.</strong> The man who chooses himself first knows that every time he tolerates disrespect, he's training people how to treat him. Every time he accepts less than he deserves, he's telling himself he doesn't deserve more.</p>
+            <p>This isn't about being rigid or aggressive. It's about <em>having a clear line</em>—and honoring it. Even when it's inconvenient. Especially when it's inconvenient.</p>
+            <div class="shift-box">
+                <h3>THE MINDSET SHIFT</h3>
+                <div class="shift-row">
+                    <span class="from">"I'll let it slide this time"</span>
+                    <span class="arrow">→</span>
+                    <span class="to">"This is exactly the time that matters"</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-quote">
+            <p>YOU TEACH PEOPLE HOW TO <span>TREAT YOU</span> EVERY SINGLE DAY</p>
+        </div>
+
+        <section class="principle">
+            <div class="principle-header">
+                <div class="principle-num">04</div>
+                <h2>INVEST IN YOURSELF WITHOUT APOLOGY</h2>
+            </div>
+            <p>Time at the gym. Money on coaching. Hours learning a new skill. A weekend alone to think. These aren't indulgences—they're investments in the person you're becoming.</p>
+            <p>But somewhere along the way, you started feeling guilty about them. Like you should be spending that time and money on others. Like wanting to improve yourself is somehow selfish.</p>
+            <p><strong>The opposite is true.</strong> The better you become, the more you have to offer everyone around you. The man who chooses himself first understands that <em>self-investment is the foundation of contribution</em>. You can't pour from an empty cup—and you can't lead, provide, or protect if you're running on fumes.</p>
+            <div class="shift-box">
+                <h3>THE MINDSET SHIFT</h3>
+                <div class="shift-row">
+                    <span class="from">"I should spend this on something practical"</span>
+                    <span class="arrow">→</span>
+                    <span class="to">"Nothing is more practical than becoming better"</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-header">
+                <div class="principle-num">05</div>
+                <h2>STOP ABANDONING YOURSELF TO KEEP THE PEACE</h2>
+            </div>
+            <p>How many times have you swallowed what you really think to avoid conflict? How many times have you pretended to be okay when you weren't? How many versions of yourself have you performed to make other people comfortable?</p>
+            <p>Every time you do this, you abandon yourself. You send a message—to yourself and everyone else—that your truth doesn't matter. That harmony is more important than honesty. That you'd rather be liked than be real.</p>
+            <p><strong>The man who chooses himself first tells the truth.</strong> Not aggressively. Not to hurt. But because he knows that <em>peace built on self-betrayal isn't peace</em>—it's a prison. Real connection requires the real you, not some palatable version designed to avoid discomfort.</p>
+            <div class="shift-box">
+                <h3>THE MINDSET SHIFT</h3>
+                <div class="shift-row">
+                    <span class="from">"I don't want to cause problems"</span>
+                    <span class="arrow">→</span>
+                    <span class="to">"The biggest problem is losing myself"</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="truth-block">
+            <p>Choosing yourself first isn't about becoming cold or selfish. It's about finally treating yourself with the same respect and care you've been giving everyone else. You deserve that too.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
